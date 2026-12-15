@@ -9,12 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Musicology">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <header class="top">
 <div class="wrap tb">
 <a class="logo" href="#home" aria-label="Musicology home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="4" width="30" height="24" rx="6" fill="#b3172b"/><g fill="#fff"><rect x="5" y="9" width="4.5" height="15" rx="1.2"/><rect x="10.5" y="9" width="4.5" height="15" rx="1.2"/><rect x="16" y="9" width="4.5" height="15" rx="1.2"/><rect x="21.5" y="9" width="4.5" height="15" rx="1.2"/></g><g fill="#17141a"><rect x="8.3" y="9" width="3.4" height="9" rx=".8"/><rect x="13.8" y="9" width="3.4" height="9" rx=".8"/><rect x="24.8" y="9" width="3.4" height="9" rx=".8"/></g></svg>Musicology</a>
-<button class="gbtn" data-go="guide">Guide</button>
+<div class="hb"><button class="gbtn" data-go="teach">Teach</button><button class="gbtn" data-go="guide">Guide</button></div>
 <nav class="nav" id="nav" aria-label="Main">
 <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
 <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg>Learn</button>
@@ -22,6 +28,7 @@
 <button data-v="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9a5 5 0 0 1 10 0c0 4-3.5 5-3.5 8a3 3 0 0 1-5.5 1.7"/><path d="M10 10a2 2 0 0 1 4 0c0 1.6-2 2.2-2 3.6"/></svg>Ear</button>
 <button data-v="piano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 5v14M14 5v14M7 5v8M15 5v8M11 5v8" /></svg>Piano</button>
 <button data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg>Progress</button>
+<button data-v="teach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Teach</button>
 <button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Guide</button>
 </nav>
 </div>
@@ -58,7 +65,7 @@
 </div></section>
 
 <section class="view" id="v-ear" aria-label="Ear training"><div class="wrap">
-<div class="seg" id="emode" role="group" aria-label="What to hear" style="margin-top:20px"><button data-m="int" aria-pressed="true">Intervals</button><button data-m="chd" aria-pressed="false">Chords</button><button data-m="cad" aria-pressed="false">Cadences</button><button data-m="scl" aria-pressed="false">Scales</button><button data-m="mel" aria-pressed="false">Melody</button><button data-m="rhy" aria-pressed="false">Rhythm</button></div>
+<div class="seg" id="emode" role="group" aria-label="What to hear" style="margin-top:20px"><button data-m="int" aria-pressed="true">Intervals</button><button data-m="chd" aria-pressed="false">Chords</button><button data-m="cad" aria-pressed="false">Cadences</button><button data-m="scl" aria-pressed="false">Scales</button><button data-m="prg" aria-pressed="false">Progressions</button><button data-m="mel" aria-pressed="false">Melody</button><button data-m="rhy" aria-pressed="false">Rhythm</button></div>
 <div class="eg"><div class="stage"><button class="pb" id="eplay" aria-label="Play the sound"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button><p id="ehint">Press play, listen, then choose what you heard.</p><div class="tog"><button id="eadv" aria-pressed="false">Advanced set</button><button id="eharm" aria-pressed="false">Harmonic intervals</button></div></div>
 <div class="card qz"><div class="meta"><span class="pill" id="emeta">Intervals · core set</span><span id="escore"></span></div><h2 class="q" id="eq">What did you hear?</h2><div class="opts" id="eopts"></div><div class="fb" id="efb" aria-live="polite"></div><div class="pno" id="ekb" hidden style="--ph:120px;margin-top:16px"></div><div class="row" style="margin-top:16px"><button class="btn" id="enext" hidden>Next sound</button></div></div></div>
 </div></section>
@@ -83,10 +90,11 @@
 <div class="sec"><h2>Recommendations</h2><div class="gg" id="recs"></div></div>
 <div class="sec card"><h2 style="font-size:26px;margin-bottom:4px">Where each topic usually lands</h2><p class="mut" style="font-size:14px;margin:0 0 10px">A typical sequence, not an official one. Check your school's scope and sequence.</p><div class="scroll"><div id="mp" style="min-width:440px"></div></div></div>
 </div></section>
+<section class="view" id="v-teach" aria-label="Teach"><div class="wrap" id="teachw"></div></section>
 </main>
 <div id="rbar" aria-hidden="true"></div>
 <button class="fab" id="fab" aria-label="Ask the music theory tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="3"/></svg>Ask the tutor</button>
-<div class="chat" id="chat" hidden role="dialog" aria-label="Music theory tutor"><div class="chh"><div><b>Music theory tutor</b><small id="cctx"></small></div><button class="btn alt sm" id="cclr">Clear</button><button class="btn sm" id="cx">Close</button></div><div class="cm" id="cm" aria-live="polite"></div><div class="csg" id="csug"></div><form class="cfm" id="cform"><textarea id="cin" rows="2" placeholder="Ask anything about music theory or teaching…"></textarea><button class="btn red" id="csend">Send</button></form><div class="cft"><label><input type="checkbox" id="cweb"> Search the web and cite sources</label><p id="cnote"></p><p class="mut">The tutor can make mistakes. Tap “Verify with sources” to fact-check any answer.</p></div></div>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Music theory tutor"><div class="chh"><div><b>Music theory tutor</b><small id="cctx"></small></div><button class="btn alt sm" id="cclr">Clear</button><button class="btn sm" id="cx">Close</button></div><div class="ctb" id="ctb"><button data-act="quiz">Quiz me on my weak spots</button><button data-act="mark">Mark my work</button></div><form class="mkf" id="mkf" hidden><label class="fld">Type of work<select class="in" id="mkt"><option>Written analysis response</option><option>Theory or aural answer</option><option>Composition or arrangement description</option><option>Performance reflection</option><option>Lesson plan</option></select></label><label class="fld">Task or question (optional)<textarea id="mkq" rows="2"></textarea></label><label class="fld">Your work<textarea id="mkw" rows="6"></textarea></label><button class="btn red">Mark it</button></form><div class="cm" id="cm" aria-live="polite"></div><div class="csg" id="csug"></div><form class="cfm" id="cform"><textarea id="cin" rows="2" placeholder="Ask anything about music theory or teaching…"></textarea><button class="btn red" id="csend">Send</button></form><div class="cft"><label><input type="checkbox" id="cweb"> Search the web and cite sources</label><p id="cnote"></p><p class="mut">The tutor can make mistakes. Tap “Verify with sources” to fact-check any answer.</p></div></div>
 <div class="toast" id="toast" style="opacity:0" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
@@ -95,6 +103,9 @@
 <script src="js/content.js"></script>
 <script src="js/vce.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/writer.js"></script>
+<script src="js/guitar.js"></script>
 <script src="js/app.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>

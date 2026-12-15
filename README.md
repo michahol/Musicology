@@ -19,6 +19,20 @@ A music theory, aural and teaching app for preparing to teach Years 7–12 and V
 
 Progress is saved in the browser (localStorage).
 
+## New in this version
+
+- **Smart review**: wrong answers return after 1, 3, 7, 14 and 30 days.
+- **Daily challenge**: the same 10 questions for everyone each day, with a streak and a shareable score.
+- **Notation writer**: tap notes onto a staff to write scales, chords, intervals and transpositions.
+- **Melody writing**: hear a melody and write it on the staff.
+- **Chord progression ear training** (I–V–vi–IV, ii–V–I and more).
+- **VCE-style exam simulator**: timed aural, music language and analysis sections, 3 plays per excerpt, marking guide and predicted grade (an estimate, not an official VCAA grade).
+- **Teach**: class mode for projectors, worksheet maker, term planner (Years 7–12), rubric builder and a listening library.
+- **Piano lab**: Rhodes, grand piano, organ, strings and nylon guitar sounds; metronome with compound metres and tap tempo; drone; guitar fretboard with open chord shapes and tab.
+- **Tutor**: quiz-me mode, "mark my work", and melodies with real rhythm notation.
+- **Achievements and certificates** (downloadable PNG).
+- **Installable app (PWA)** with offline support when hosted on your own site (`manifest.webmanifest`, `sw.js`).
+
 ## Run it
 
 It's a static site with no build step. Open `index.html` through any static server, for example:
@@ -38,7 +52,10 @@ Music notation is drawn with [VexFlow](https://www.vexflow.com/) from the jsDeli
 - `js/engine.js`: music theory engine (notes, intervals, scales, chords) and question generators
 - `js/topics.js`, `js/content.js`, `js/vce.js`: topic content, areas, lesson plans, test banks, piano tasks and recommendations
 - `js/audio.js`: the Rhodes-style synth
+- `js/writer.js`: notation writer
+- `js/guitar.js`: fretboard and chord shapes
 - `js/app.js`: the app
+- `js/extras.js`: review, daily challenge, exam simulator, teaching tools, achievements, install
 
 ## Note
 
