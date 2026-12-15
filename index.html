@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musicology</title>
+<meta name="claude:search" content="Musicology is a music theory and teaching app for preparing to teach Years 7–12 and VCE Music in Australia. It has lessons, lesson plans and tests for 28 topics in eight areas, unlimited drills, ear training with dictation, and a playable Rhodes-style electric piano that names the chords you play. Concert-red design with white manuscript staves; like a theory workbook, ear trainer, piano lab and teacher's planner in one.">
+<meta name="theme-color" content="#b3172b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+<div class="wrap tb">
+<a class="logo" href="#home" aria-label="Musicology home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="4" width="30" height="24" rx="6" fill="#b3172b"/><g fill="#fff"><rect x="5" y="9" width="4.5" height="15" rx="1.2"/><rect x="10.5" y="9" width="4.5" height="15" rx="1.2"/><rect x="16" y="9" width="4.5" height="15" rx="1.2"/><rect x="21.5" y="9" width="4.5" height="15" rx="1.2"/></g><g fill="#17141a"><rect x="8.3" y="9" width="3.4" height="9" rx=".8"/><rect x="13.8" y="9" width="3.4" height="9" rx=".8"/><rect x="24.8" y="9" width="3.4" height="9" rx=".8"/></g></svg>Musicology</a>
+<button class="gbtn" data-go="guide">Guide</button>
+<nav class="nav" id="nav" aria-label="Main">
+<button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h14v-4"/></svg>Learn</button>
+<button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Practice</button>
+<button data-v="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9a5 5 0 0 1 10 0c0 4-3.5 5-3.5 8a3 3 0 0 1-5.5 1.7"/><path d="M10 10a2 2 0 0 1 4 0c0 1.6-2 2.2-2 3.6"/></svg>Ear</button>
+<button data-v="piano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 5v14M14 5v14M7 5v8M15 5v8M11 5v8" /></svg>Piano</button>
+<button data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></svg>Progress</button>
+<button data-v="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Guide</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="view" id="v-home" aria-label="Home">
+<div class="hero">
+<div class="wrap hg">
+<div><h1>Musicology</h1><p>Become a confident music teacher for Years 7–12 and VCE: theory, aural, analysis and teaching craft, with lessons, lesson plans and tests for every topic.</p><div class="chips" id="hchips"></div></div>
+<div class="ring" aria-live="polite"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle id="rg" cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .6s"/></svg><div><b id="rdy">0%</b><small id="rdl">Teaching readiness</small></div></div>
+</div>
+<div class="wrap hp"><div class="pcase"><div class="lid"><b>Suitcase piano</b><span>Play it: drag across for a glissando</span><span class="led" aria-hidden="true"></span></div><div class="pno" id="hpno"></div></div></div>
+</div>
+<div class="wrap">
+<div class="sec cont"><div class="up" id="upnext"></div><div class="qa" id="qa"></div></div>
+<div class="sec"><h2>Eight areas, Years 7 to 12</h2><div class="ag" id="hag"></div></div>
+</div>
+</section>
+
+<section class="view" id="v-learn" aria-label="Learn"><div class="wrap"><div class="gh"><h1>Learn every area, then teach it</h1><p>Each topic has a lesson for you, a 60-minute lesson plan for your class and a 10-question test. Every area also has a 20-question area test.</p></div><div id="areas"></div></div></section>
+
+<section class="view" id="v-topic" aria-label="Topic">
+<div class="th"><div class="wrap"><button class="bc" data-go="learn">← All areas</button><div class="mut" id="tarea" style="color:inherit;opacity:.8;font-weight:600"></div><h1 id="tname"></h1><div class="row" id="tlv"></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="lesson" aria-selected="true">Lesson</button><button role="tab" data-tab="plan" aria-selected="false">Lesson plan</button><button role="tab" data-tab="test" aria-selected="false">Test</button></div></div></div>
+<div class="wrap" id="tbody"></div>
+</section>
+
+<section class="view" id="v-practice" aria-label="Practice"><div class="wrap">
+<div class="flt"><label class="fld">Area<select class="in" id="parea"></select></label><label class="fld">Topic<select class="in" id="ptopic"></select></label></div>
+<div class="pg"><div class="card qz" id="pq"></div>
+<aside class="card side"><h3>This session</h3><div class="stats"><div><b id="sN">0</b><span>answered</span></div><div><b id="sA">–</b><span>accuracy</span></div><div><b id="sS">0</b><span>streak</span></div></div>
+<h3>Tests</h3><p>A mock test is 20 mixed questions; the full exam is 40 across every area, weighted towards your weakest topics.</p><div class="row"><button class="btn red" id="mock">Mock test</button><button class="btn alt" id="exam">Full exam</button></div><p style="margin-top:14px;font-size:14px">Keys 1–4 answer, N moves on.</p></aside></div>
+</div></section>
+
+<section class="view" id="v-ear" aria-label="Ear training"><div class="wrap">
+<div class="seg" id="emode" role="group" aria-label="What to hear" style="margin-top:20px"><button data-m="int" aria-pressed="true">Intervals</button><button data-m="chd" aria-pressed="false">Chords</button><button data-m="cad" aria-pressed="false">Cadences</button><button data-m="scl" aria-pressed="false">Scales</button><button data-m="mel" aria-pressed="false">Melody</button><button data-m="rhy" aria-pressed="false">Rhythm</button></div>
+<div class="eg"><div class="stage"><button class="pb" id="eplay" aria-label="Play the sound"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button><p id="ehint">Press play, listen, then choose what you heard.</p><div class="tog"><button id="eadv" aria-pressed="false">Advanced set</button><button id="eharm" aria-pressed="false">Harmonic intervals</button></div></div>
+<div class="card qz"><div class="meta"><span class="pill" id="emeta">Intervals · core set</span><span id="escore"></span></div><h2 class="q" id="eq">What did you hear?</h2><div class="opts" id="eopts"></div><div class="fb" id="efb" aria-live="polite"></div><div class="pno" id="ekb" hidden style="--ph:120px;margin-top:16px"></div><div class="row" style="margin-top:16px"><button class="btn" id="enext" hidden>Next sound</button></div></div></div>
+</div></section>
+
+<section class="view" id="v-piano" aria-label="Piano lab"><div class="wrap lab">
+<div class="rd"><div class="read" aria-live="polite"><div class="ds" style="opacity:.7">You're playing</div><div class="nm" id="rnm">Play some notes</div><div class="ds" id="rds">Chords, intervals and inversions are named as you play.</div><div class="ns" id="rns"></div></div><div class="paper" id="rst"></div></div>
+<div class="pcase"><div class="lid"><b>Suitcase piano</b><span id="kmap">Computer keys: A W S E D F T G Y H U J K</span><span class="led" aria-hidden="true"></span></div><div class="pno" id="lpno" style="--ph:clamp(170px,26vw,240px)"></div></div>
+<div class="row"><button class="tg" id="octd">Octave down</button><button class="tg" id="octu">Octave up</button><button class="tg" id="sus" aria-pressed="false">Sustain</button><button class="tg" id="trem" aria-pressed="true">Tremolo</button><button class="tg" id="clr">Clear</button></div>
+<div class="ctl"><label class="fld">Key<select class="in" id="lkey"></select></label><label class="fld">Show scale<select class="in" id="lscl"></select></label><label class="fld">Labels<select class="in" id="llab"><option value="l">Letter names</option><option value="s">Solfa (movable do)</option><option value="n">Scale degrees</option><option value="o">Off</option></select></label><label class="fld">Keyboard size<select class="in" id="loct"><option value="0">Fit screen</option><option value="1">1 octave</option><option value="2">2 octaves</option><option value="3">3 octaves</option><option value="4">4 octaves</option></select></label></div>
+<div class="card"><h3>Chords in the key</h3><p class="mut" style="margin-bottom:10px">Tap a numeral to hear and see the chord.</p><div class="pads" id="lpads"></div></div>
+</div></section>
+
+<section class="view" id="v-progress" aria-label="Progress"><div class="wrap"><div class="sec ph" id="phd"></div><div class="sec cont"><div class="card"><h2 style="font-size:26px;margin-bottom:10px">Focus next</h2><div class="fx" id="fx"></div><p class="mut" style="font-size:14px;margin:16px 0 10px">Topic readiness combines recent accuracy (50%), how confident you'd feel teaching it (25%) and your best test score (25%). A topic is ready at 85%+ accuracy over 10+ questions with confidence 4 or 5.</p><button class="btn alt" id="rst">Reset progress</button></div><div id="pall"></div></div></div></section>
+
+<section class="view" id="v-guide" aria-label="Guide"><div class="wrap">
+<div class="gh"><h1>Your guide to teaching Years 7–12 music</h1><p>What the curriculum expects, how to get qualified, and everything else I'd recommend. Always check the current VCAA documents: study designs and accreditation periods change.</p></div>
+<div class="gg">
+<div class="card"><h3>Years 7–10: Victorian Curriculum F–10 Version 2.0</h3><p>Victoria's music curriculum is derived from the Australian Curriculum (Version 9) and written in two-year bands, Levels 7–8 and 9–10. Students listen and respond, develop practical skills, compose and perform.</p><ul><li>The elements of music (duration and rhythm, pitch, dynamics and expression, form and structure, timbre, texture) are the vocabulary of every unit.</li><li>Version 2.0 includes content on Aboriginal and Torres Strait Islander Peoples' music at every level. Teach it through community-endorsed resources and cultural protocols.</li></ul><p><a href="https://f10.vcaa.vic.edu.au/learning-areas/the-arts/music/curriculum">Victorian Curriculum: Music</a></p></div>
+<div class="card"><h3>Years 11–12: VCE Music</h3><p>Units 1 and 2 form one common Music study. Units 3 and 4 offer four separate studies, and students can take any or all of them: Contemporary Performance, Repertoire Performance, Inquiry and Composition.</p><ul><li>Outcome 3 in Units 3–4 is assessed in an end-of-year aural and written exam. The Repertoire Performance exam, for example, runs 60 minutes and is worth 20% of the study score.</li><li>The cross-study specifications define the elements and compositional devices, and those definitions are examinable.</li></ul><p><a href="https://www.vcaa.vic.edu.au/curriculum/vce/vce-study-designs/music">VCAA: VCE Music</a></p></div>
+<div class="card"><h3>Getting into the classroom</h3><p>Classroom teaching in Victoria requires registration with the Victorian Institute of Teaching, normally through a music degree followed by a Master of Teaching (Secondary) with music as a teaching method. Musicology builds your subject knowledge; the registration path qualifies you.</p><p style="margin-top:8px"><a href="https://www.vit.vic.edu.au">Victorian Institute of Teaching</a> · <a href="https://ameb.vic.edu.au">AMEB Victoria</a></p></div>
+</div>
+<div class="sec"><h2>Recommendations</h2><div class="gg" id="recs"></div></div>
+<div class="sec card"><h2 style="font-size:26px;margin-bottom:4px">Where each topic usually lands</h2><p class="mut" style="font-size:14px;margin:0 0 10px">A typical sequence, not an official one. Check your school's scope and sequence.</p><div class="scroll"><div id="mp" style="min-width:440px"></div></div></div>
+</div></section>
+</main>
+<div class="toast" id="toast" style="opacity:0" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/topics.js"></script>
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
