@@ -84,6 +84,9 @@
 <div class="sec card"><h2 style="font-size:26px;margin-bottom:4px">Where each topic usually lands</h2><p class="mut" style="font-size:14px;margin:0 0 10px">A typical sequence, not an official one. Check your school's scope and sequence.</p><div class="scroll"><div id="mp" style="min-width:440px"></div></div></div>
 </div></section>
 </main>
+<div id="rbar" aria-hidden="true"></div>
+<button class="fab" id="fab" aria-label="Ask the music theory tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="3"/></svg>Ask the tutor</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Music theory tutor"><div class="chh"><div><b>Music theory tutor</b><small id="cctx"></small></div><button class="btn alt sm" id="cclr">Clear</button><button class="btn sm" id="cx">Close</button></div><div class="cm" id="cm" aria-live="polite"></div><div class="csg" id="csug"></div><form class="cfm" id="cform"><textarea id="cin" rows="2" placeholder="Ask anything about music theory or teaching…"></textarea><button class="btn red" id="csend">Send</button></form><div class="cft"><label><input type="checkbox" id="cweb"> Search the web and cite sources</label><p id="cnote"></p><p class="mut">The tutor can make mistakes. Tap “Verify with sources” to fact-check any answer.</p></div></div>
 <div class="toast" id="toast" style="opacity:0" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js"></script>
