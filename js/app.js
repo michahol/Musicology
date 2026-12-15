@@ -26,7 +26,7 @@ const level=()=>{let i=0;while(i<LVL.length-1&&S.xp>=need(i+1))i++;return i};
 const streak=()=>{const d=new Date();if(!S.days[dk(d)])d.setDate(d.getDate()-1);let n=0;while(S.days[dk(d)]){n++;d.setDate(d.getDate()-1)}return n};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2200)}
 function rec(t,ok){const s=S.st[t]||(S.st[t]={c:0,n:0,r:[]});s.n++;if(ok)s.c++;s.r=(s.r||[]).concat(ok?1:0).slice(-20);const l0=level();S.xp+=ok?10:2;S.days[today()]=(S.days[today()]||0)+1;save();if(level()>l0)toast(`Level up: ${LVL[level()]}`);hdr()}
-function hdr(){const v=ORDER.reduce((a,t)=>a+tr(t),0)/ORDER.length;$('#rdy').textContent=Math.round(v*100)+'%';$('#rg').style.strokeDashoffset=213.6*(1-v);$('#rg').style.opacity=v>0?1:0;
+function hdr(){const v=ORDER.reduce((a,t)=>a+tr(t),0)/ORDER.length;$('#rdy').textContent=Math.round(v*100)+'%';$('#rg').style.strokeDashoffset=213.6*(1-v);$('#rg').style.opacity=Math.round(v*100)>0?1:0;
  const r=ORDER.filter(t=>status(t)[0]==='Ready').length;$('#rdl').innerHTML=`Teaching readiness<br>${r} of ${ORDER.length} topics ready`;
  const L=level(),lo=need(L),hi=need(L+1),p=L>=LVL.length-1?1:(S.xp-lo)/(hi-lo),td=S.days[today()]||0;
  $('#hchips').innerHTML=`<div class="chip"><span>Level</span><b>${LVL[L]}</b><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div><div class="chip"><span>Streak</span><b>${streak()} day${streak()===1?'':'s'}</b></div><div class="chip"><span>Today's goal</span><b>${Math.min(td,20)} / 20</b><div class="bar"><i style="width:${Math.min(100,td*5)}%"></i></div></div><div class="chip"><span>XP</span><b>${S.xp}</b></div>`}
@@ -57,6 +57,7 @@ const BLK=[1,3,6,8,10],PCN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A',
 function makePiano(el,o={}){
  const P={el,lo:o.lo??60,n:o.n??24,mode:o.mode||'play',show:new Map(),sel:new Set(),mark:new Set(),lab:o.lab||(()=>''),act:new Map(),onNote:o.onNote,onSel:o.onSel,locked:false,auto:o.auto};
  el.classList.add('pno');
+ el.addEventListener('touchstart',e=>{if(e.target.closest('[data-m]'))e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault());
  const cls=m=>P.show.has(m)?' '+P.show.get(m).c:P.sel.has(m)?' sel':'';
  const inner=m=>{const s=P.show.get(m);let t=s&&s.l!=null?s.l:(P.sel.has(m)?PCN[m%12]:P.lab(m));const dot=!s&&!P.sel.has(m)&&P.mark.has(m%12)?'<span class="dot"></span>':'';return dot+`<span>${esc(t||'')}</span>`};
  P.render=()=>{if(P.auto){const w=el.clientWidth||360,oc=w<420?2:w<760?2:w<1000?3:4,cur=Math.round(P.n/12);if(oc!==cur){P.n=oc*12;if(P.lo+P.n>96)P.lo=96-P.n}}
@@ -120,7 +121,9 @@ G.dictation=()=>earQ('dictation',R(['mel','rhy']));
 /* ---------- question sources ---------- */
 function gen(t){const st=ST.filter(x=>x[0]===t);if(st.length&&Math.random()<.3){const[,q,a,d,e]=R(st);return Q(t,q,a,d,e)}for(let i=0;i<40;i++){try{const q=G[t]&&G[t]();if(q)return q}catch(e){}}const[,q,a,d,e]=R(st.length?st:ST);return Q(st.length?t:R(ST)[0],q,a,d,e)}
 function mkPick(t){try{const p=PQ[t]&&PQ[t]();if(!p)return null;return{t,q:p.q,pick:true,ns:p.ns,ans:p.ns.map(nm).join(' – '),ex:p.ex,kb:p.ns.map(mid)}}catch(e){return null}}
-const srcT=(t,pick=true)=>()=>{if(pick&&PQ[t]&&Math.random()<.2){const p=mkPick(t);if(p)return p}return gen(t)};
+const REL=['vce','lang','interp','analysis','perfprep','u1','u2'];
+const srcT=(t,pick=true)=>{const own=ST.filter(x=>x[0]===t),thin=!G[t]||G[t]()===null;if(thin&&own.length<10){let left=shuf(own);return()=>{if(left.length){const[,q,a,d,e]=left.pop();return Q(t,q,a,d,e)}return gen(R(REL.filter(x=>x!==t)))}}
+ return()=>{if(pick&&PQ[t]&&Math.random()<.2){const p=mkPick(t);if(p)return p}return gen(t)}};
 const pickT=pool=>{const w=pool.map(t=>{const a=acc(t)??.5,c=S.cf[t];return 1+(nOf(t)<5?3:0)+(1-a)*4+(c?(5-c)*.5:1)});let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0)return pool[i]}return pool[0]};
 const srcPool=pool=>()=>srcT(pickT(pool))();
 
@@ -168,12 +171,15 @@ function home(){const nx=ORDER.find(t=>status(t)[0]!=='Ready'&&tr(t)<.6)||ORDER.
  $('#qa').innerHTML=QA.map(([k,a,b,ic])=>`<button data-qa="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic}</svg><b>${a}</b><span>${b}</span></button>`).join('');
  $('#hag').innerHTML=AREAS.map(a=>{const r=a.t.reduce((s,t)=>s+tr(t),0)/a.t.length,rd=a.t.filter(t=>status(t)[0]==='Ready').length;return`<button class="ac" data-area="${a.id}"><div style="background:#fff;border-radius:10px">${msvg(a.ic)}</div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p><div class="bar"><i style="width:${Math.max(2,r*100)}%"></i></div><span class="mut" style="font-size:13px">${rd} of ${a.t.length} topics ready · ${Math.round(r*100)}%</span></button>`}).join('')}
 $('#qa').addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!b)return;const k=b.dataset.qa;if(k==='exam')startTest('exam');else go(k)});
-$('#hag').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b){go('learn');setTimeout(()=>{const el=$('#a-'+b.dataset.area);if(el)el.scrollIntoView({behavior:'smooth'})},60)}});
+$('#hag').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(b){const a=AREAS.find(x=>x.id===b.dataset.area);band=BAND[a.t[0]];go('learn');setTimeout(()=>{const el=$('#a-'+b.dataset.area);if(el)el.scrollIntoView({behavior:'smooth'})},60)}});
 let hp=null;
 
 /* ---------- learn ---------- */
-function learn(){$('#areas').innerHTML=AREAS.map(a=>`<section class="area" id="a-${a.id}"><div class="ah">${msvg(a.ic)}<div><h2>${esc(a.n)}</h2><p>${esc(a.d)}</p></div><button class="btn red sm" data-atest="${a.id}">Area test${S.best['a:'+a.id]!=null?' · best '+S.best['a:'+a.id]+'%':''}</button></div><div class="tl">${a.t.map(t=>{const s=status(t),r=tr(t);return`<button class="tr" data-go="t-${t}"><div><div class="nm">${esc(TT[t].n)}${S.done[t]?' <span class="pill">lesson done</span>':''}</div><div class="sb"><span class="${s[1]}">${s[0]}</span> · ${TT[t].lv.map(lvl).join(', ')}</div></div><div class="bar"><i style="width:${Math.max(2,r*100)}%"></i></div><div class="pc">${Math.round(r*100)}%</div></button>`}).join('')}</div></section>`).join('')}
+let band='y79';
+function learn(){$('#bandseg').innerHTML=BANDS.map(([k,n])=>`<button data-band="${k}" aria-pressed="${k===band}">${n}</button>`).join('');$('#banddesc').textContent=BANDS.find(b=>b[0]===band)[2];
+ $('#areas').innerHTML=AREAS.map(a0=>({...a0,t:a0.t.filter(t=>BAND[t]===band)})).filter(a=>a.t.length).map(a=>`<section class="area" id="a-${a.id}"><div class="ah">${msvg(a.ic)}<div><h2>${esc(a.n)}</h2><p>${esc(a.d)}</p></div><button class="btn red sm" data-atest="${a.id}">Area test${S.best['a:'+a.id]!=null?' · best '+S.best['a:'+a.id]+'%':''}</button></div><div class="tl">${a.t.map(t=>{const s=status(t),r=tr(t);return`<button class="tr" data-go="t-${t}"><div><div class="nm">${esc(TT[t].n)}${S.done[t]?' <span class="pill">lesson done</span>':''}</div><div class="sb"><span class="${s[1]}">${s[0]}</span> · ${TT[t].lv.map(lvl).join(', ')}</div></div><div class="bar"><i style="width:${Math.max(2,r*100)}%"></i></div><div class="pc">${Math.round(r*100)}%</div></button>`}).join('')}</div></section>`).join('')}
 $('#areas').addEventListener('click',e=>{const b=e.target.closest('[data-atest]');if(b)startTest('a:'+b.dataset.atest)});
+$('#bandseg').addEventListener('click',e=>{const b=e.target.closest('[data-band]');if(b){band=b.dataset.band;learn()}});
 
 /* ---------- topic ---------- */
 let curT=null,curTab='lesson';
@@ -213,10 +219,11 @@ function testTab(id,B){const b=S.best['t:'+id];
 
 /* ---------- practice ---------- */
 let ses={n:0,c:0,s:0},pz=null;
-$('#parea').innerHTML='<option value="all">All areas</option>'+AREAS.map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join('');
-function fillTopics(){const a=$('#parea').value,ts=a==='all'?ORDER:AREAS.find(x=>x.id===a).t;$('#ptopic').innerHTML='<option value="mix">Smart mix (weakest first)</option>'+ts.map(t=>`<option value="${t}">${esc(TT[t].n)}</option>`).join('')}
+$('#parea').innerHTML='<option value="all">All areas</option>'+BANDS.map(([k,n])=>`<option value="b:${k}">${n} (all)</option>`).join('')+AREAS.map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join('');
+const poolOf=a=>a==='all'?ORDER:a.startsWith('b:')?ORDER.filter(t=>BAND[t]===a.slice(2)):AREAS.find(x=>x.id===a).t;
+function fillTopics(){const a=$('#parea').value,ts=poolOf(a);$('#ptopic').innerHTML='<option value="mix">Smart mix (weakest first)</option>'+ts.map(t=>`<option value="${t}">${esc(TT[t].n)}</option>`).join('')}
 const onAns=ok=>{ses.n++;if(ok){ses.c++;ses.s++}else ses.s=0;$('#sN').textContent=ses.n;$('#sA').textContent=Math.round(ses.c/ses.n*100)+'%';$('#sS').textContent=ses.s};
-function practice(){const a=$('#parea').value,t=$('#ptopic').value,pool=a==='all'?ORDER:AREAS.find(x=>x.id===a).t;pz=Quiz($('#pq'),{src:t==='mix'?srcPool(pool):srcT(t),onAns});pz.next()}
+function practice(){const a=$('#parea').value,t=$('#ptopic').value,pool=poolOf(a);pz=Quiz($('#pq'),{src:t==='mix'?srcPool(pool):srcT(t),onAns});pz.next()}
 $('#parea').addEventListener('change',()=>{fillTopics();practice()});$('#ptopic').addEventListener('change',practice);
 function startTest(k){go('practice');const a=k.startsWith('a:')?AREAS.find(x=>x.id===k.slice(2)):null,pool=a?a.t:ORDER,n=k==='exam'?40:20,title=a?a.n+' area test':k==='exam'?'Full exam':'Mock test';
  setTimeout(()=>{pz=Quiz($('#pq'),{src:srcPool(pool),n,key:k,title,onAns,onEnd:()=>{}});pz.next();$('#pq').scrollIntoView({behavior:'smooth',block:'start'})},30)}
@@ -277,7 +284,7 @@ let rt=0;$('#rst').addEventListener('click',e=>{const b=e.currentTarget;if(Date.
 
 /* ---------- guide ---------- */
 $('#recs').innerHTML=RECS.map(([h,l])=>`<div class="card"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('#mp').innerHTML=`<div class="mr mh"><div>Topic</div><span>Years 7–8</span><span>Years 9–10</span><span>Years 11–12</span></div>`+ORDER.map(t=>`<div class="mr"><div>${esc(TT[t].n)}</div>${['7–8','9–10','VCE'].map(l=>`<span class="${TT[t].lv.includes(l)?'y':''}" role="img" aria-label="${TT[t].lv.includes(l)?'Yes':'No'}"></span>`).join('')}</div>`).join('');
+$('#mp').innerHTML=`<div class="mr mh"><div>Topic</div><span>Years 7–9</span><span>Years 10–12</span><span>Teaching craft</span></div>`+ORDER.map(t=>`<div class="mr"><div>${esc(TT[t].n)}</div>${['y79','y1012','tc'].map(l=>`<span class="${BAND[t]===l?'y':''}" role="img" aria-label="${BAND[t]===l?'Yes':'No'}"></span>`).join('')}</div>`).join('');
 
 /* ---------- routing ---------- */
 const VIEWS=['home','learn','practice','ear','piano','progress','guide'];let curView='home';

@@ -4,7 +4,7 @@ A music theory, aural and teaching app for preparing to teach Years 7–12 and V
 
 ## What's inside
 
-- **Learn**: 28 topics in 8 areas (Foundations; Scales & keys; Intervals & chords; Harmony; Notation & instruments; Structure & style; Aural & analysis; Creating & teaching). Each topic has:
+- **Learn**: 37 topics grouped into **Years 7–9**, **Years 10–12** and **Teaching craft**, across 10 areas (Foundations; Scales & keys; Intervals & chords; Harmony; Notation & instruments; Structure & style; Aural & analysis; Creating; VCE Music; Teaching craft). The VCE Music area covers Unit 1 (Organisation of music), Unit 2 (Effect in music), all four Units 3–4 studies (Contemporary Performance, Repertoire Performance, Inquiry, Composition), music language and the aural exam, interpretation and personal voice, and performance preparation. Each topic has:
   - a **lesson** (big idea, what to know, how to explain it, worked examples, misconceptions, a classroom activity, piano tasks and a quick check)
   - a **60-minute lesson plan** (learning intention, success criteria, timed sequence, support, extension, assessment), with a copy button
   - a **10-question test**, plus a "copy class test" with an answer key
@@ -34,7 +34,7 @@ Music notation is drawn with [VexFlow](https://www.vexflow.com/) from the jsDeli
 - `index.html`: layout and static content
 - `app.css`: styles
 - `js/engine.js`: music theory engine (notes, intervals, scales, chords) and question generators
-- `js/topics.js`, `js/content.js`: topic content, areas, lesson plans, test banks, piano tasks and recommendations
+- `js/topics.js`, `js/content.js`, `js/vce.js`: topic content, areas, lesson plans, test banks, piano tasks and recommendations
 - `js/audio.js`: the Rhodes-style synth
 - `js/app.js`: the app
 

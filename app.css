@@ -2,6 +2,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+body{-webkit-tap-highlight-color:transparent}
+button,nav,.pno,.pcase,.chip,.ring,.hero,.qa,.ac,.tr,.seg,.opt,.pads,.read,.stage,.th,.tabs{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,.card p,.card li,.fb p,.rv{-webkit-user-select:text;user-select:text}
 html,body{margin:0;height:auto}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
@@ -70,6 +73,7 @@ label.fld{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
 .pcase{background:linear-gradient(#2b2730,#18161b);border-radius:16px;padding:10px 10px 12px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
 .pcase .lid{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#cfc9d2;font-size:13px;padding:0 4px 8px}
 .pcase .lid b{font:600 15px Fraunces,Georgia,serif;color:#f1ede8;letter-spacing:.02em}
+@media(max-width:600px){.pcase .hint{display:none}}
 .pcase .led{width:8px;height:8px;border-radius:50%;background:#ff4458;box-shadow:0 0 8px #ff4458}
 
 /* quiz */
